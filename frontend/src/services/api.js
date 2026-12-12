@@ -14,7 +14,7 @@ const API_ROOT = `${API_BASE_URL.replace(/\/+$/, "")}/api`;
 
 const api = axios.create({
   baseURL: API_ROOT,
-  timeout: 15000,
+  timeout: 45000,
   headers: {
     Accept: "application/json",
   },

@@ -1,4 +1,6 @@
 import logging
+import sys
+import threading
 from datetime import timedelta
 from decimal import Decimal
 
@@ -164,15 +166,23 @@ def send_notification(
             ctx.setdefault("title", title)
             ctx.setdefault("message", message)
 
-            transaction.on_commit(
-                lambda: send_email_notification(
+            def _dispatch_email():
+                send_email_notification(
                     recipient_email=recipient.email,
                     subject=subject,
                     message=message,
                     template_name=email_template,
                     context=ctx,
                 )
-            )
+
+            if "test" in sys.argv:
+                transaction.on_commit(_dispatch_email)
+            else:
+                transaction.on_commit(
+                    lambda: threading.Thread(
+                        target=_dispatch_email, daemon=True
+                    ).start()
+                )
 
     return notification
 
