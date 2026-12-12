@@ -19,11 +19,16 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
+import { useAuth } from "../../../contexts/AuthContext";
 import authService from "../services/authService";
 
 const registrationSchema = z.object({
   username: z.string().trim().min(1, "Username is required."),
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Email is required.")
+    .email("Enter a valid email address."),
   password: z.string().min(8, "Password must contain at least 8 characters."),
   first_name: z.string().trim().min(1, "First name is required."),
   last_name: z.string().trim().min(1, "Last name is required."),
@@ -34,7 +39,10 @@ const registrationSchema = z.object({
     .number()
     .int("Enter a valid year.")
     .min(1, "Year of study is required."),
-  phone: z.string().trim().min(1, "Phone number is required."),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\d{10}$/, "Phone number must be exactly 10 digits."),
   address: z.string().trim().min(1, "Address is required."),
   enrollment_date: z.string().min(1, "Enrollment date is required."),
 });
@@ -88,6 +96,7 @@ const RegistrationField = ({
 
 const RegisterPage = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -147,12 +156,20 @@ const RegisterPage = () => {
 
       await authService.registerStudent(studentData);
 
-      toast.success("Student account created successfully!");
-
-      navigate("/login", {
-        replace: true,
-        state: { registered: true, username: formData.username },
-      });
+      try {
+        await login({
+          username: formData.username,
+          password: formData.password,
+        });
+        toast.success("Account created! Welcome to Smart Library.");
+        navigate("/app/dashboard", { replace: true });
+      } catch {
+        toast.success("Student account created! Please sign in.");
+        navigate("/login", {
+          replace: true,
+          state: { registered: true, username: formData.username },
+        });
+      }
     } catch (error) {
       toast.error(getRegistrationError(error));
     } finally {
@@ -245,7 +262,12 @@ const RegisterPage = () => {
                 label="Phone Number"
                 name="phone"
                 type="tel"
-                placeholder="Enter phone number"
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="Enter 10-digit phone number"
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                }}
                 icon={Phone}
                 register={register}
                 error={errors.phone}
