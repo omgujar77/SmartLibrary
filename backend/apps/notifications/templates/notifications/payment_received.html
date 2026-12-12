@@ -1,0 +1,10 @@
+{% extends "notifications/base_email.html" %}
+{% block heading %}Fine Payment Confirmation{% endblock %}
+{% block content %}
+<p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;">{{ message }}</p>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;">
+    <li><strong>Payment Amount:</strong> {{ payment_amount }}</li>
+    <li><strong>Payment Reference:</strong> {{ payment_reference|default:"N/A" }}</li>
+    <li><strong>Remaining Balance:</strong> {{ remaining_balance }}</li>
+</ul>
+{% endblock %}

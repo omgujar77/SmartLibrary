@@ -1,0 +1,6 @@
+{% extends "notifications/base_email.html" %}
+{% block heading %}Reservation Cancelled{% endblock %}
+{% block content %}
+<p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;">{{ message }}</p>
+<p style="margin:0;font-size:14px;line-height:1.6;"><strong>Book:</strong> {{ book_title }}</p>
+{% endblock %}

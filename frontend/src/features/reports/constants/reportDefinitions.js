@@ -1,0 +1,367 @@
+import {
+  Activity,
+  AlertTriangle,
+  ArrowLeftRight,
+  BookCopy,
+  BookOpen,
+  CalendarClock,
+  CreditCard,
+  GraduationCap,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
+
+export const EXPORT_FORMATS = [
+  { key: "csv", label: "CSV", extension: "csv" },
+  { key: "excel", label: "Excel", extension: "xlsx" },
+  { key: "pdf", label: "PDF", extension: "pdf" },
+];
+
+export const REPORT_DEFINITIONS = [
+  {
+    key: "books",
+    title: "Books Inventory Report",
+    description:
+      "Complete catalog inventory with copy counts across available, issued, damaged, lost, and maintenance statuses.",
+    category: "Inventory",
+    endpoint: "/reports/books/",
+    filename: "books_report",
+    icon: BookOpen,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN"],
+    filters: {
+      search: { placeholder: "Search by title, ISBN, or author..." },
+      category: true,
+      status: [
+        { value: "active", label: "Active" },
+        { value: "inactive", label: "Inactive" },
+      ],
+      dateRange: { label: "Created Date" },
+    },
+    columns: [
+      { key: "book_title", label: "Book Title" },
+      { key: "isbn", label: "ISBN", type: "mono" },
+      { key: "authors", label: "Authors" },
+      { key: "category", label: "Category" },
+      { key: "publisher", label: "Publisher" },
+      { key: "publication_year", label: "Year", type: "number" },
+      { key: "language", label: "Language" },
+      { key: "total_copies", label: "Total", type: "number" },
+      { key: "available", label: "Available", type: "number" },
+      { key: "issued", label: "Issued", type: "number" },
+      { key: "damaged", label: "Damaged", type: "number" },
+      { key: "lost", label: "Lost", type: "number" },
+      { key: "maintenance", label: "Maintenance", type: "number" },
+      { key: "status", label: "Status", type: "status" },
+    ],
+  },
+  {
+    key: "book-copies",
+    title: "Book Copies Report",
+    description:
+      "Physical copy ledger including accession numbers, barcodes, shelf locations, purchase details, and copy statuses.",
+    category: "Inventory",
+    endpoint: "/reports/book-copies/",
+    filename: "book_copies_report",
+    icon: BookCopy,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN"],
+    filters: {
+      search: {
+        placeholder: "Search by accession no., barcode, title, or ISBN...",
+      },
+      category: true,
+      book_id: true,
+      status: [
+        { value: "AVAILABLE", label: "Available" },
+        { value: "ISSUED", label: "Issued" },
+        { value: "DAMAGED", label: "Damaged" },
+        { value: "LOST", label: "Lost" },
+        { value: "MAINTENANCE", label: "Maintenance" },
+      ],
+      dateRange: { label: "Created Date" },
+    },
+    columns: [
+      { key: "accession_number", label: "Accession No.", type: "mono" },
+      { key: "barcode", label: "Barcode", type: "mono" },
+      { key: "book_title", label: "Book Title" },
+      { key: "isbn", label: "ISBN", type: "mono" },
+      { key: "copy_status", label: "Copy Status", type: "status" },
+      { key: "shelf_location", label: "Shelf Location" },
+      { key: "purchase_date", label: "Purchase Date", type: "date" },
+      { key: "purchase_price", label: "Purchase Price", type: "currency" },
+      { key: "active_status", label: "Active Status", type: "status" },
+    ],
+  },
+  {
+    key: "students",
+    title: "Students Report",
+    description:
+      "Registered student directory with student ID, department, course, year of study, enrollment date, and account status.",
+    category: "Users & Staff",
+    endpoint: "/reports/students/",
+    filename: "students_report",
+    icon: GraduationCap,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN"],
+    filters: {
+      search: { placeholder: "Search by name, username, email, or student ID..." },
+      department: true,
+      status: [
+        { value: "active", label: "Active" },
+        { value: "inactive", label: "Inactive" },
+      ],
+      dateRange: { label: "Joined Date" },
+    },
+    columns: [
+      { key: "student_name", label: "Student Name" },
+      { key: "username", label: "Username", type: "mono" },
+      { key: "email", label: "Email" },
+      { key: "student_id", label: "Student ID", type: "mono" },
+      { key: "department", label: "Department" },
+      { key: "course", label: "Course" },
+      { key: "year_of_study", label: "Year", type: "number" },
+      { key: "phone", label: "Phone" },
+      { key: "enrollment_date", label: "Enrollment Date", type: "date" },
+      { key: "account_status", label: "Account Status", type: "status" },
+    ],
+  },
+  {
+    key: "librarians",
+    title: "Librarians Report",
+    description:
+      "Library staff directory with employee IDs, designations, contact details, joining dates, and account statuses.",
+    category: "Users & Staff",
+    endpoint: "/reports/librarians/",
+    filename: "librarians_report",
+    icon: ShieldCheck,
+    allowedRoles: ["SUPER_ADMIN"],
+    filters: {
+      search: {
+        placeholder: "Search by name, username, email, or employee ID...",
+      },
+      status: [
+        { value: "active", label: "Active" },
+        { value: "inactive", label: "Inactive" },
+      ],
+      dateRange: { label: "Joined Date" },
+    },
+    columns: [
+      { key: "librarian_name", label: "Librarian Name" },
+      { key: "username", label: "Username", type: "mono" },
+      { key: "email", label: "Email" },
+      { key: "employee_id", label: "Employee ID", type: "mono" },
+      { key: "designation", label: "Designation" },
+      { key: "phone", label: "Phone" },
+      { key: "joining_date", label: "Joining Date", type: "date" },
+      { key: "account_status", label: "Account Status", type: "status" },
+    ],
+  },
+  {
+    key: "circulation",
+    title: "Circulation Report",
+    description:
+      "Book issue and return history including due dates, return dates, overdue days, and staff attribution.",
+    category: "Circulation",
+    endpoint: "/reports/circulation/",
+    filename: "circulation_report",
+    icon: ArrowLeftRight,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN", "STUDENT"],
+    filters: {
+      search: {
+        placeholder: "Search by student, book title, or accession no...",
+      },
+      status: [
+        { value: "ACTIVE", label: "Active" },
+        { value: "RETURNED", label: "Returned" },
+        { value: "LOST", label: "Lost" },
+      ],
+      student_id: true,
+      book_id: true,
+      dateRange: { label: "Issue Date" },
+    },
+    columns: [
+      { key: "student_name", label: "Student Name" },
+      { key: "student_id", label: "Student ID", type: "mono" },
+      { key: "book_title", label: "Book Title" },
+      { key: "accession_number", label: "Accession No.", type: "mono" },
+      { key: "issue_date", label: "Issue Date", type: "datetime" },
+      { key: "due_date", label: "Due Date", type: "date" },
+      { key: "return_date", label: "Return Date", type: "datetime" },
+      { key: "loan_status", label: "Loan Status", type: "status" },
+      { key: "overdue_days", label: "Overdue Days", type: "number" },
+      { key: "issued_by", label: "Issued By" },
+      { key: "returned_to", label: "Returned To" },
+    ],
+  },
+  {
+    key: "overdue",
+    title: "Overdue Books Report",
+    description:
+      "Currently active overdue loans with days past due and calculated outstanding fine amounts.",
+    category: "Circulation",
+    endpoint: "/reports/overdue/",
+    filename: "overdue_books_report",
+    icon: AlertTriangle,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN", "STUDENT"],
+    filters: {
+      search: {
+        placeholder: "Search by student, book title, or accession no...",
+      },
+      student_id: true,
+      book_id: true,
+      dateRange: { label: "Due Date" },
+    },
+    columns: [
+      { key: "student_name", label: "Student Name" },
+      { key: "student_id", label: "Student ID", type: "mono" },
+      { key: "book_title", label: "Book Title" },
+      { key: "accession_number", label: "Accession No.", type: "mono" },
+      { key: "issue_date", label: "Issue Date", type: "datetime" },
+      { key: "due_date", label: "Due Date", type: "date" },
+      { key: "days_overdue", label: "Days Overdue", type: "number" },
+      { key: "applicable_fine", label: "Applicable Fine", type: "currency" },
+    ],
+  },
+  {
+    key: "reservations",
+    title: "Reservations Report",
+    description:
+      "Book reservation queue records with queue positions, statuses, and ready, expiry, fulfilled, and cancelled timestamps.",
+    category: "Reservations",
+    endpoint: "/reports/reservations/",
+    filename: "reservations_report",
+    icon: CalendarClock,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN", "STUDENT"],
+    filters: {
+      search: { placeholder: "Search by student or book title..." },
+      status: [
+        { value: "WAITING", label: "Waiting" },
+        { value: "READY", label: "Ready" },
+        { value: "FULFILLED", label: "Fulfilled" },
+        { value: "CANCELLED", label: "Cancelled" },
+        { value: "EXPIRED", label: "Expired" },
+      ],
+      student_id: true,
+      book_id: true,
+      dateRange: { label: "Created Date" },
+    },
+    columns: [
+      { key: "student_name", label: "Student Name" },
+      { key: "student_id", label: "Student ID", type: "mono" },
+      { key: "book_title", label: "Book Title" },
+      { key: "queue_position", label: "Queue Pos.", type: "number" },
+      { key: "status", label: "Status", type: "status" },
+      { key: "created_date", label: "Created Date", type: "datetime" },
+      { key: "ready_date", label: "Ready Date", type: "datetime" },
+      { key: "expiry_date", label: "Expiry Date", type: "datetime" },
+      { key: "fulfilled_date", label: "Fulfilled Date", type: "datetime" },
+      { key: "cancelled_date", label: "Cancelled Date", type: "datetime" },
+    ],
+  },
+  {
+    key: "fines",
+    title: "Fines Report",
+    description:
+      "Fine assessments showing original amounts, paid amounts, outstanding balances, statuses, and payment counts.",
+    category: "Fines & Payments",
+    endpoint: "/reports/fines/",
+    filename: "fines_report",
+    icon: Wallet,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN", "STUDENT"],
+    filters: {
+      search: { placeholder: "Search by student or book title..." },
+      status: [
+        { value: "UNPAID", label: "Unpaid" },
+        { value: "PARTIALLY_PAID", label: "Partially Paid" },
+        { value: "PAID", label: "Paid" },
+        { value: "WAIVED", label: "Waived" },
+      ],
+      student_id: true,
+      dateRange: { label: "Created Date" },
+    },
+    columns: [
+      { key: "student_name", label: "Student Name" },
+      { key: "student_id", label: "Student ID", type: "mono" },
+      { key: "book_title", label: "Book Title" },
+      { key: "loan_id", label: "Loan ID", type: "mono" },
+      { key: "fine_amount", label: "Fine Amount", type: "currency" },
+      { key: "paid_amount", label: "Paid Amount", type: "currency" },
+      { key: "outstanding_amount", label: "Outstanding", type: "currency" },
+      { key: "fine_status", label: "Fine Status", type: "status" },
+      { key: "created_date", label: "Created Date", type: "datetime" },
+      { key: "payments_count", label: "Payments", type: "number" },
+    ],
+  },
+  {
+    key: "fine-payments",
+    title: "Fine Payments Report",
+    description:
+      "Detailed transaction ledger of fine payments with references, payment methods, receiving staff, and timestamps.",
+    category: "Fines & Payments",
+    endpoint: "/reports/fine-payments/",
+    filename: "fine_payments_report",
+    icon: CreditCard,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN", "STUDENT"],
+    filters: {
+      search: {
+        placeholder: "Search by transaction reference or student...",
+      },
+      student_id: true,
+      dateRange: { label: "Payment Date" },
+    },
+    columns: [
+      { key: "payment_reference", label: "Payment Ref.", type: "mono" },
+      { key: "student_name", label: "Student Name" },
+      { key: "fine_reference", label: "Fine Ref.", type: "mono" },
+      { key: "payment_amount", label: "Amount", type: "currency" },
+      { key: "payment_method", label: "Method" },
+      { key: "received_by", label: "Received By" },
+      { key: "payment_date", label: "Payment Date", type: "datetime" },
+    ],
+  },
+  {
+    key: "activity",
+    title: "Library Activity Report",
+    description:
+      "Audit trail of library operations including issues, returns, reservations, payments, and account events.",
+    category: "System Activity",
+    endpoint: "/reports/activity/",
+    filename: "library_activity_report",
+    icon: Activity,
+    allowedRoles: ["SUPER_ADMIN", "LIBRARIAN"],
+    filters: {
+      search: {
+        placeholder: "Search by description, username, or entity type...",
+      },
+      status: [
+        { value: "CREATE", label: "Create" },
+        { value: "UPDATE", label: "Update" },
+        { value: "DELETE", label: "Delete" },
+        { value: "LOGIN", label: "Login" },
+        { value: "LOGOUT", label: "Logout" },
+        { value: "ISSUE", label: "Book Issued" },
+        { value: "RETURN", label: "Book Returned" },
+        { value: "RESERVE", label: "Book Reserved" },
+        { value: "PAYMENT", label: "Payment" },
+        { value: "OTHER", label: "Other" },
+      ],
+      dateRange: { label: "Activity Date" },
+    },
+    columns: [
+      { key: "activity_type", label: "Activity Type", type: "status" },
+      { key: "description", label: "Description" },
+      { key: "user", label: "User" },
+      { key: "entity_type", label: "Entity Type", type: "mono" },
+      { key: "entity_id", label: "Entity ID", type: "mono" },
+      { key: "timestamp", label: "Timestamp", type: "datetime" },
+    ],
+  },
+];
+
+export const getPermittedReports = (role) => {
+  if (!role) return [];
+  return REPORT_DEFINITIONS.filter((report) =>
+    report.allowedRoles.includes(role)
+  );
+};
+
+export const getReportDefinition = (key) =>
+  REPORT_DEFINITIONS.find((report) => report.key === key) || null;

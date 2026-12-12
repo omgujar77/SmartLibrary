@@ -1,0 +1,6 @@
+{% extends "notifications/base_email.html" %}
+{% block heading %}Welcome to Smart Library{% endblock %}
+{% block content %}
+<p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;">{{ message }}</p>
+<p style="margin:0;font-size:14px;line-height:1.6;">Username: <strong>{{ username }}</strong></p>
+{% endblock %}

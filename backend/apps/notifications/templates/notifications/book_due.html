@@ -1,0 +1,9 @@
+{% extends "notifications/base_email.html" %}
+{% block heading %}Book Due Date Reminder{% endblock %}
+{% block content %}
+<p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;">{{ message }}</p>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;">
+    <li><strong>Book:</strong> {{ book_title }}</li>
+    <li><strong>Due Date:</strong> {{ due_date }}</li>
+</ul>
+{% endblock %}
